@@ -13,12 +13,18 @@ def main():
     parser.add_argument("--location", required=True, help="Address, city, zip, or 'lat,lng'")
     parser.add_argument("--radius", required=True, type=int, help="Search radius in meters")
     parser.add_argument("--keyword", required=True, help="Business category/keyword")
-    parser.add_argument("--output", default="output/results.csv", help="Output CSV filepath")
+    parser.add_argument("--output", default=None, help="Output CSV filepath (auto-generated if empty)")
     parser.add_argument("--sheet", help="Google Sheet name/ID to write results to")
     parser.add_argument("--source", choices=["osm", "google", "selenium"], default="osm", help="Data source")
     parser.add_argument("--mock", action="store_true", help="Skip real API calls and use mock data")
     
     args = parser.parse_args()
+    
+    if not args.output:
+        import re
+        safe_keyword = re.sub(r'[^a-zA-Z0-9_]', '', args.keyword.replace(' ', '_'))
+        safe_location = re.sub(r'[^a-zA-Z0-9_]', '', args.location.replace(' ', '_'))
+        args.output = f"output/{safe_keyword}_{safe_location}.csv"
 
     # Validate config based on args
     if args.source == "google" and not args.mock:

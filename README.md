@@ -44,7 +44,7 @@ Run the tool instantly without any API keys. It will use OpenStreetMap data and 
 ```bash
 python main.py --location "San Francisco" --radius 5000 --keyword "software company"
 ```
-The output will be saved to `output/results.csv`.
+The output will be automatically saved to a uniquely named file like `output/software_company_San_Francisco.csv`.
 
 ### 2. Selenium Mode (Google Maps + CSV)
 If OpenStreetMap data is sparse in your region, use the Selenium scraper to automatically open a headless browser and scrape Google Maps directly. No API key required!

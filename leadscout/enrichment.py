@@ -17,12 +17,18 @@ def can_fetch(url, user_agent="LeadScoutBot/1.0"):
     try:
         parsed_url = urllib.parse.urlparse(url)
         robots_url = f"{parsed_url.scheme}://{parsed_url.netloc}/robots.txt"
+        
+        # Use requests with a strict timeout because rp.read() can hang indefinitely
+        response = requests.get(robots_url, timeout=5)
+        if response.status_code != 200:
+            return True # If no robots.txt, assume we can fetch
+            
         rp = urllib.robotparser.RobotFileParser()
         rp.set_url(robots_url)
-        rp.read()
+        rp.parse(response.text.splitlines())
         return rp.can_fetch(user_agent, url)
     except Exception as e:
-        # If we can't fetch robots.txt, assume we can fetch the site
+        # If we can't fetch robots.txt (e.g. timeout), assume we can fetch the site
         return True
 
 def extract_emails(html):

@@ -2,19 +2,19 @@
 
 LeadScout is a Python CLI tool that finds businesses near a location and enriches them with contact details (like emails scraped from their websites), then exports everything to either a CSV file or a Google Sheet.
 
-It features two data sources:
+It features three data sources:
 - **OpenStreetMap (OSM)**: The default, completely free out of the box, requiring zero setup or API keys.
+- **Selenium (Google Maps)**: Scrapes Google Maps directly using a headless browser. No API keys needed, richer data.
 - **Google Places API**: An optional upgrade for higher quality data and Google Ratings (requires API key).
 
-## Comparison: OSM vs Google Places
+## Comparison
 
-| Feature | OpenStreetMap (Default) | Google Places API (Optional) |
-|---|---|---|
-| **Cost** | Free | Paid (generous free tier quota) |
-| **Setup** | Zero setup required | Requires Google Cloud Project & API Key |
-| **Data Richness** | Sparser (crowdsourced) | Very rich, includes Google Ratings |
-| **Ratings** | Not available | Included |
-| **Speed** | 1 req/sec limit | Fast |
+| Feature | OpenStreetMap (OSM) | Selenium (Google Maps) | Google Places API (Optional) |
+|---|---|---|---|
+| **Cost** | Free | Free | Paid (generous free tier quota) |
+| **Setup** | Zero setup | Zero setup | Requires Google Cloud Project & API Key |
+| **Data Richness** | Sparser (crowdsourced) | Very rich, includes Ratings | Very rich, includes Google Ratings |
+| **Speed** | 1 req/sec limit | Very Slow (loads browser) | Fast |
 
 ## Installation
 
@@ -46,15 +46,22 @@ python main.py --location "San Francisco" --radius 5000 --keyword "software comp
 ```
 The output will be saved to `output/results.csv`.
 
-### 2. Mock Mode (Testing)
+### 2. Selenium Mode (Google Maps + CSV)
+If OpenStreetMap data is sparse in your region, use the Selenium scraper to automatically open a headless browser and scrape Google Maps directly. No API key required!
+
+```bash
+python main.py --location "surat" --keyword "grocery" --source selenium
+```
+
+### 3. Mock Mode (Testing)
 Test the entire pipeline (CSV writing, outputting, web scraping) without making any real API calls to data providers.
 
 ```bash
 python main.py --location "Anywhere" --radius 1000 --keyword "software" --mock
 ```
 
-### 3. Google Places Mode (Requires API Key)
-If you want richer data, you can switch to the Google Places API.
+### 4. Google Places Mode (Requires API Key)
+If you want richer data fast, you can switch to the Google Places API.
 
 #### Setup Google Places API
 1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
@@ -75,7 +82,7 @@ If you want richer data, you can switch to the Google Places API.
 python main.py --location "San Francisco" --radius 5000 --keyword "software" --source google
 ```
 
-### 4. Output to Google Sheets (Optional)
+### 5. Output to Google Sheets (Optional)
 Instead of (or in addition to) CSV, you can output results directly to a Google Sheet.
 
 #### Setup Google Sheets API

@@ -2,6 +2,7 @@ import argparse
 import sys
 from leadscout.osm_client import get_places_osm
 from leadscout.places_client import get_places_google
+from leadscout.selenium_client import get_places_selenium
 from leadscout.writer import write_csv
 from leadscout.sheets_writer import write_to_sheet
 from leadscout.config import get_google_places_api_key
@@ -14,7 +15,7 @@ def main():
     parser.add_argument("--keyword", required=True, help="Business category/keyword")
     parser.add_argument("--output", default="output/results.csv", help="Output CSV filepath")
     parser.add_argument("--sheet", help="Google Sheet name/ID to write results to")
-    parser.add_argument("--source", choices=["osm", "google"], default="osm", help="Data source")
+    parser.add_argument("--source", choices=["osm", "google", "selenium"], default="osm", help="Data source")
     parser.add_argument("--mock", action="store_true", help="Skip real API calls and use mock data")
     
     args = parser.parse_args()
@@ -34,6 +35,8 @@ def main():
     # 1. Get Places
     if args.source == "google":
         places = get_places_google(args.location, args.radius, args.keyword, mock=args.mock)
+    elif args.source == "selenium":
+        places = get_places_selenium(args.location, args.radius, args.keyword, args.mock)
     else:
         places = get_places_osm(args.location, args.radius, args.keyword, mock=args.mock)
     

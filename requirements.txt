@@ -4,3 +4,5 @@ python-dotenv
 gspread
 google-auth
 pytest
+selenium
+webdriver-manager

@@ -6,7 +6,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-USER_AGENT = "LeadScout/1.0 (test@example.com)"
+USER_AGENT = "LeadScout-CLI-Tool/1.0 (github.com/dakshhgondaliyaa/leadscout)"
 
 KEYWORD_TAG_MAP = {
     "software": ["office=it", "office=company"],
@@ -16,7 +16,8 @@ KEYWORD_TAG_MAP = {
     "cafe": ["amenity=cafe"],
     "hospital": ["amenity=hospital", "amenity=clinic"],
     "hotel": ["tourism=hotel"],
-    "school": ["amenity=school"]
+    "school": ["amenity=school"],
+    "grocery": ["shop=supermarket", "shop=convenience", "shop=grocery"]
 }
 
 def geocode_location(location):
@@ -91,7 +92,8 @@ def get_places_osm(location, radius, keyword, mock=False):
     
     places = []
     try:
-        response = requests.post(url, data={"data": overpass_query}, timeout=30)
+        headers = {"User-Agent": USER_AGENT}
+        response = requests.post(url, data={"data": overpass_query}, headers=headers, timeout=30)
         response.raise_for_status()
         data = response.json()
         

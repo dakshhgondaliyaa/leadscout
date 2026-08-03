@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--output", default=None, help="Output CSV filepath (auto-generated if empty)")
     parser.add_argument("--sheet", help="Google Sheet name/ID to write results to")
     parser.add_argument("--source", choices=["osm", "google", "selenium"], default="osm", help="Data source")
+    parser.add_argument("--limit", type=int, default=None, help="Max number of results to fetch (default: all)")
     parser.add_argument("--mock", action="store_true", help="Skip real API calls and use mock data")
     
     args = parser.parse_args()
@@ -40,11 +41,11 @@ def main():
 
     # 1. Get Places
     if args.source == "google":
-        places = get_places_google(args.location, args.radius, args.keyword, mock=args.mock)
+        places = get_places_google(args.location, args.radius, args.keyword, mock=args.mock, limit=args.limit)
     elif args.source == "selenium":
-        places = get_places_selenium(args.location, args.radius, args.keyword, args.mock)
+        places = get_places_selenium(args.location, args.radius, args.keyword, args.mock, limit=args.limit)
     else:
-        places = get_places_osm(args.location, args.radius, args.keyword, mock=args.mock)
+        places = get_places_osm(args.location, args.radius, args.keyword, mock=args.mock, limit=args.limit)
     
     print(f"Found {len(places)} places.")
 

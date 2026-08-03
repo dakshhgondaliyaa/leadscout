@@ -54,7 +54,7 @@ def geocode_location(location):
         logger.warning(f"Geocoding failed for {location}: {e}")
     return None, None
 
-def get_places_osm(location, radius, keyword, mock=False):
+def get_places_osm(location, radius, keyword, mock=False, limit=None):
     if mock:
         return load_mock_places()
         
@@ -132,6 +132,13 @@ def get_places_osm(location, radius, keyword, mock=False):
                     "rating": None,
                     "source": "OpenStreetMap"
                 })
+                
+                if limit is not None and len(places) >= limit:
+                    break
+                
+            # If we reached limit during the loop, we are done
+            if limit is not None and len(places) >= limit:
+                break
                 
             # If successful, break out of the retry loop
             break

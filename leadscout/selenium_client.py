@@ -13,7 +13,7 @@ import urllib.parse
 
 logger = logging.getLogger(__name__)
 
-def get_places_selenium(location, radius, keyword, mock=False):
+def get_places_selenium(location, radius, keyword, mock=False, limit=None):
     if mock:
         return load_mock_places()
         
@@ -63,8 +63,10 @@ def get_places_selenium(location, radius, keyword, mock=False):
         cards = driver.find_elements(By.CSS_SELECTOR, "a.hfpxzc")
         logger.info(f"Found {len(cards)} place cards on map.")
         
-        # Limit to 10 for reasonable execution time
-        max_results = min(len(cards), 10)
+        # Determine how many to scrape
+        max_results = len(cards)
+        if limit is not None:
+            max_results = min(max_results, limit)
         
         for index in range(max_results):
             try:

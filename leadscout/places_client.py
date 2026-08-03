@@ -7,7 +7,7 @@ from leadscout.config import get_google_places_api_key
 
 logger = logging.getLogger(__name__)
 
-def get_places_google(location, radius, keyword, mock=False):
+def get_places_google(location, radius, keyword, mock=False, limit=None):
     if mock:
         return load_mock_places()
         
@@ -82,6 +82,12 @@ def get_places_google(location, radius, keyword, mock=False):
                     "rating": rating,
                     "source": "Google Places"
                 })
+                
+                if limit is not None and len(places) >= limit:
+                    break
+            
+            if limit is not None and len(places) >= limit:
+                break
                 
             next_page_token = data.get("next_page_token")
             pages_fetched += 1

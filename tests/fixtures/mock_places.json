@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Python Software Foundation",
+    "category": "software company",
+    "address": "9450 SW Gemini Dr., ECM# 90772, Beaverton, OR 97008",
+    "phone": "+1-503-xxxxxxx",
+    "website": "https://www.python.org",
+    "rating": 5.0,
+    "source": "Mock Data"
+  },
+  {
+    "name": "Wikimedia Foundation",
+    "category": "software company",
+    "address": "1 Montgomery Street, Suite 1600, San Francisco, CA 94104",
+    "phone": "+1-415-839-6885",
+    "website": "https://www.wikimedia.org",
+    "rating": 4.8,
+    "source": "Mock Data"
+  },
+  {
+    "name": "Non Existent Tech",
+    "category": "software company",
+    "address": "123 Fake St, Springfield",
+    "phone": "",
+    "website": "",
+    "rating": null,
+    "source": "Mock Data"
+  },
+  {
+    "name": "Dead Link Corp",
+    "category": "software company",
+    "address": "404 Error Blvd",
+    "phone": "555-0199",
+    "website": "https://this-site-does-not-exist.example.com",
+    "rating": 3.2,
+    "source": "Mock Data"
+  }
+]

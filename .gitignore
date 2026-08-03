@@ -1,6 +1,7 @@
 .env
-credentials/*.json
+credentials/
+output/
 __pycache__/
-*.csv
 venv/
 .pytest_cache/
+*.csv

@@ -1,6 +1,7 @@
 import os
 import csv
 import subprocess
+import sys
 
 def test_mock_pipeline_csv_output(tmp_path):
     # Setup paths
@@ -9,7 +10,7 @@ def test_mock_pipeline_csv_output(tmp_path):
     
     # Run CLI in mock mode
     result = subprocess.run([
-        "python", main_script,
+        sys.executable, main_script,
         "--location", "Anywhere",
         "--radius", "1000",
         "--keyword", "software",

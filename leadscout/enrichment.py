@@ -63,17 +63,26 @@ def find_contact_page(soup, base_url):
                 return urllib.parse.urljoin(base_url, a['href'])
     return None
 
+def extract_linkedin(soup):
+    """Extract the first LinkedIn URL found on the page."""
+    for a in soup.find_all('a', href=True):
+        href = a['href']
+        if 'linkedin.com/company' in href or 'linkedin.com/in' in href:
+            return href
+    return ""
+
 def enrich_business(business):
     """
-    Enriches a single business dictionary by finding its email.
+    Enriches a single business dictionary by finding its email and LinkedIn.
     Modifies the dictionary in place.
     """
     website = business.get("website")
     if not website:
         return
 
-    # Initialize email as blank
+    # Initialize fields as blank
     business["email"] = ""
+    business["linkedin"] = ""
 
     try:
         # 1-2 second delay
@@ -93,10 +102,11 @@ def enrich_business(business):
         html = response.text
         soup = BeautifulSoup(html, 'html.parser')
         
-        # Check homepage for emails
+        # Check homepage for emails and linkedin
         emails = extract_emails(html)
+        linkedin = extract_linkedin(soup)
         
-        if not emails:
+        if not emails or not linkedin:
             # Look for contact page
             contact_page_url = find_contact_page(soup, website)
             if contact_page_url and can_fetch(contact_page_url):
@@ -104,12 +114,18 @@ def enrich_business(business):
                     time.sleep(1.5)
                     contact_response = requests.get(contact_page_url, headers=headers, timeout=10)
                     if contact_response.status_code == 200:
-                        emails = extract_emails(contact_response.text)
+                        if not emails:
+                            emails = extract_emails(contact_response.text)
+                        if not linkedin:
+                            contact_soup = BeautifulSoup(contact_response.text, 'html.parser')
+                            linkedin = extract_linkedin(contact_soup)
                 except Exception as e:
                     logger.warning(f"Failed to fetch contact page {contact_page_url}: {e}")
         
         if emails:
             business["email"] = emails[0]  # Store the first email found
+        if linkedin:
+            business["linkedin"] = linkedin
             
     except Exception as e:
         logger.warning(f"Error enriching {business.get('name', 'Unknown')}: {e}")

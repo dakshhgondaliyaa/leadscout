@@ -6,3 +6,4 @@ google-auth
 pytest
 selenium
 webdriver-manager
+dnspython

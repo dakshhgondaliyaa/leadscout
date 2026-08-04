@@ -9,7 +9,12 @@ FIELDNAMES = [
     "Website",
     "Email",
     "LinkedIn",
-    "Source"
+    "Source",
+    "Contact Name",
+    "Contact Title",
+    "Contact Email",
+    "Contact Email Confidence",
+    "Contact Source"
 ]
 
 def write_csv(data, filepath):
@@ -33,7 +38,12 @@ def write_csv(data, filepath):
                 "Website": row.get("website", ""),
                 "Email": row.get("email", ""),
                 "LinkedIn": row.get("linkedin", ""),
-                "Source": row.get("source", "")
+                "Source": row.get("source", ""),
+                "Contact Name": row.get("Contact Name", ""),
+                "Contact Title": row.get("Contact Title", ""),
+                "Contact Email": row.get("Contact Email", ""),
+                "Contact Email Confidence": row.get("Contact Email Confidence", ""),
+                "Contact Source": row.get("Contact Source", "")
             }
             writer.writerow(mapped_row)
 

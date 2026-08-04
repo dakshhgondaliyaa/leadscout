@@ -98,6 +98,34 @@ Instead of (or in addition to) CSV, you can output results directly to a Google 
 python main.py --location "Austin, TX" --radius 2000 --keyword "restaurant" --sheet "LeadScout Restaurants"
 ```
 
+## Person Finder (--find-people)
+
+The Person Finder is an add-on stage that discovers a named individual (e.g., founder, CEO, marketing lead) and their likely contact email for each business. **It relies strictly on legal, public data** and does not use LinkedIn login, purchased, or leaked datasets.
+
+### How to Run It
+
+You can run it in two ways:
+1. **Combined with a fresh search:**
+   ```bash
+   python main.py --location "Dallas, TX" --radius 10000 --keyword "digital marketing" --output dallas.csv --find-people
+   ```
+
+2. **Standalone on an existing CSV:**
+   ```bash
+   python main.py --input dallas.csv --output dallas_with_contacts.csv --find-people
+   ```
+
+### Techniques and Confidence Levels
+The tool uses four techniques, assigning confidence levels based on the signal strength:
+1. **Team/About Page Crawler:** Crawls the company's website for public team pages to find names and associated emails. Confidence: `High` (directly observed).
+2. **Email Pattern Inference:** Infers the likely email pattern (e.g., `first.last@domain.com`) from existing generic emails.
+3. **SMTP Verification:** Lightly probes the server via SMTP handshake to verify inferred emails. Confidence: `Medium` to `High` if explicitly accepted.
+4. **Common Crawl Lookup:** Queries the CDX index for previously crawled WARC records of the site's team pages if the live site fails.
+
+> **Note:** The SMTP verification step may fail or be blocked by many modern mail providers (like Gmail/Outlook). This is expected and not a bug. If verification is inconclusive or blocked, the email is still returned but with a `Low` confidence level, meaning it is an unverified guess based on patterns.
+
+> **Ethical Use Note:** This data should only be used for legitimate business outreach. Ensure recipients are always given an easy, clear way to opt out or unsubscribe from communications.
+
 ## Testing
 Run the pytest suite to ensure everything works correctly:
 ```bash
